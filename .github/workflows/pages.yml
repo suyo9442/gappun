@@ -74,7 +74,7 @@ jobs:
           cp dist/data.json dist/policies.json dist/guidance.json web-dist/
           python scripts/check_published.py web-dist
 
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v5.0.0
         id: upload
         with:
           path: web-dist
@@ -96,7 +96,7 @@ jobs:
           echo "::error::업로드한 배포 파일을 확인하지 못했습니다. 직전 사이트를 유지합니다"
           exit 1
       - id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5.0.1
 
       - name: 정기 실행 유지(60일 동안 저장소 활동이 없으면 정기 실행이 멈추는 규칙 대응)
         if: github.event_name == 'schedule'
