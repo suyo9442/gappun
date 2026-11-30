@@ -1,22 +1,27 @@
-name: 자료 갱신과 배포
+name: 사이트 배포와 강좌 자료 갱신
 
 on:
   push:
     branches: [main]
   schedule:
-    # 한국 시간 04:00, 16:00. 화면은 26시간이 지난 자료를 쓰지 않으므로 하루 두 번 확인한다.
-    - cron: '0 19 * * *'
-    - cron: '0 7 * * *'
+    # 정각은 혼잡해 실행이 밀리거나 빠질 수 있어 어긋난 분으로 둔다. 한국 시간 04:17, 15:43.
+    - cron: '17 19 * * *'
+    - cron: '43 6 * * *'
   workflow_dispatch:
 
 permissions:
   contents: read
   pages: write
   id-token: write
+  actions: write
 
 concurrency:
   group: pages
   cancel-in-progress: false
+
+env:
+  PUBLIC_URL: https://suyo9442.github.io/gappun
+  VITE_GUIDANCE_URL: https://raw.githubusercontent.com/suyo9442/gappun/guidance-data/guidance.json
 
 jobs:
   deploy:
@@ -34,19 +39,57 @@ jobs:
         with:
           python-version: '3.12'
       - run: pip install -r requirements.txt
-      - name: 자료 갱신
+
+      - name: 직전 게시본 복원
+        run: python scripts/restore_published.py "$PUBLIC_URL"
+
+      - name: 강좌 자료 갱신
+        id: refresh
+        continue-on-error: true
         env:
           DATA_GO_KR_COURSE_KEY: ${{ secrets.DATA_GO_KR_COURSE_KEY }}
         run: |
-          python scripts/refresh_data.py --force || echo "강좌 자료 갱신 실패: 마지막 정상 자료를 사용합니다"
-          python scripts/refresh_policies.py || echo "등록 안내 확인 실패"
-          python scripts/refresh_guidance.py || echo "진도 안내 확인 실패"
+          if [ -z "$DATA_GO_KR_COURSE_KEY" ]; then
+            echo "::error::DATA_GO_KR_COURSE_KEY 비밀값이 등록되지 않았습니다"
+            exit 1
+          fi
+          python scripts/refresh_data.py --force
+          python scripts/refresh_policies.py
+          python -c "import sys; sys.path.insert(0, 'scripts'); from refresh_guidance import refresh_guidance; refresh_guidance()"
+
+      - name: 갱신 실패 시 정기 실행은 배포하지 않고 직전 게시본을 유지
+        if: steps.refresh.outcome == 'failure' && github.event_name != 'push'
+        run: |
+          echo "::error::자료 갱신에 실패했습니다. 새로 배포하지 않아 직전 게시본이 그대로 유지됩니다"
+          exit 1
+
+      - name: 갱신 실패 경고(코드 변경 배포는 직전 게시본 자료로 진행)
+        if: steps.refresh.outcome == 'failure' && github.event_name == 'push'
+        run: echo "::warning::자료 갱신에 실패해 직전 게시본 자료로 배포합니다"
+
       - run: npm ci
       - run: npm run build
-      - name: 자료 파일 복사
-        run: cp dist/data.json dist/policies.json dist/guidance.json web-dist/
+      - name: 자료 파일 복사와 확인
+        run: |
+          cp dist/data.json dist/policies.json dist/guidance.json web-dist/
+          python scripts/check_published.py web-dist
+
       - uses: actions/upload-pages-artifact@v3
         with:
           path: web-dist
+          retention-days: 1
       - id: deployment
         uses: actions/deploy-pages@v4
+
+      - name: 정기 실행 유지(60일 동안 저장소 활동이 없으면 정기 실행이 멈추는 규칙 대응)
+        if: github.event_name == 'schedule'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh workflow enable pages.yml --repo "$GITHUB_REPOSITORY"
+          gh workflow enable guidance.yml --repo "$GITHUB_REPOSITORY"
+
+      - name: 최종 상태(갱신이 실패했으면 실행을 실패로 표시)
+        if: steps.refresh.outcome == 'failure'
+        run: exit 1

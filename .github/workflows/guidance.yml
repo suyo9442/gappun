@@ -1,0 +1,50 @@
+name: 안내 정보 갱신
+
+# 테니스 대기 안내처럼 자주 바뀌는 안내만 별도 주기로 확인한다. 전체 강좌 API는 호출하지 않는다.
+# GitHub Actions의 정기 실행은 시각을 보장하지 않으므로 화면은 20분이 지난 대기 안내를 보여 주지 않는다.
+on:
+  schedule:
+    - cron: '7,22,37,52 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: guidance
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt
+
+      - name: 직전 안내 복원
+        run: |
+          mkdir -p dist
+          git fetch origin guidance-data 2>/dev/null && git show origin/guidance-data:guidance.json > dist/guidance.json || echo "복원할 이전 안내가 없습니다"
+
+      - name: 안내 확인
+        run: python -c "import sys; sys.path.insert(0, 'scripts'); from refresh_guidance import refresh_guidance; refresh_guidance()"
+
+      - name: 안내 게시
+        run: |
+          python - <<'PY'
+          import json
+          data = json.load(open('dist/guidance.json', encoding='utf-8'))
+          assert isinstance(data.get('sources'), dict) and isinstance(data.get('tennis'), dict)
+          PY
+          cp dist/guidance.json /tmp/guidance.json
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout --orphan guidance-publish
+          git rm -rf --quiet .
+          cp /tmp/guidance.json guidance.json
+          git add guidance.json
+          git commit -q -m "안내 정보 $(date -u +%Y-%m-%dT%H:%MZ)"
+          git push -f origin guidance-publish:guidance-data
