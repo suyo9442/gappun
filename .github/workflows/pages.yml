@@ -75,9 +75,26 @@ jobs:
           python scripts/check_published.py web-dist
 
       - uses: actions/upload-pages-artifact@v3
+        id: upload
         with:
           path: web-dist
           retention-days: 1
+      - name: 배포 파일 준비 확인
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EXPECTED_ARTIFACT_ID: ${{ steps.upload.outputs.artifact_id }}
+        run: |
+          # Upload completion can precede visibility in the REST API used by deploy-pages.
+          for attempt in {1..12}; do
+            artifact_id=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts" --jq '.artifacts[] | select(.name == "github-pages" and .expired == false) | .id') || artifact_id=""
+            if [ -n "$EXPECTED_ARTIFACT_ID" ] && [ "$artifact_id" = "$EXPECTED_ARTIFACT_ID" ]; then
+              echo "배포 파일 준비 완료"
+              exit 0
+            fi
+            sleep 5
+          done
+          echo "::error::업로드한 배포 파일을 확인하지 못했습니다. 직전 사이트를 유지합니다"
+          exit 1
       - id: deployment
         uses: actions/deploy-pages@v4
 
