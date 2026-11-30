@@ -1,0 +1,54 @@
+{
+  "swimming": {
+    "reviewedAt": "2026-11-27",
+    "studentLabel": "초·중고생",
+    "newDay": 27,
+    "registration": {
+      "url": "https://www.ksponco.or.kr/sports/menu.es?mid=a50201000000",
+      "sha256": "592de4b0c4f1771bfd894e67343ab01783c3acc0342c93be6b8656cb18f65972"
+    },
+    "discount": {
+      "url": "https://www.ksponco.or.kr/sports/menu.es?mid=a50205000000",
+      "sha256": "818e961fc4013283529df0019d59cf0fec036ae83e3051c3d8d57420c7a3811d"
+    }
+  },
+  "olympic": {
+    "reviewedAt": "2026-11-27",
+    "studentLabel": "청소년",
+    "newDay": 27,
+    "registration": {
+      "url": "https://www.ksponco.or.kr/sports/menu.es?mid=a60201000000",
+      "sha256": "0502b6bc48bedd877d2ba507b5b5024179609001ad9e480ae31d4ea4d9696d6e"
+    },
+    "discount": {
+      "url": "https://www.ksponco.or.kr/sports/menu.es?mid=a60205000000",
+      "sha256": "8508b64668a4d705fee482f0f736dda9bc788e844cf501c280b9f9a51bd23fab"
+    }
+  },
+  "ilsan": {
+    "reviewedAt": "2026-11-27",
+    "studentLabel": "초·중고생",
+    "newDay": 25,
+    "registration": {
+      "url": "https://www.ksponco.or.kr/sports/menu.es?mid=a90201000000",
+      "sha256": "44974e59ab9d0bdc998f5318a04227df350f38413717460f8d0af8120e313fa6"
+    },
+    "discount": {
+      "url": "https://www.ksponco.or.kr/sports/menu.es?mid=a90205000000",
+      "sha256": "4c3f105b6ea337a62f604a4e581e4609ba6e8ba9681159c8e939e8b81a424ba7"
+    }
+  },
+  "bundang": {
+    "reviewedAt": "2026-11-27",
+    "studentLabel": "청소년",
+    "newDay": 27,
+    "registration": {
+      "url": "https://www.ksponco.or.kr/sports/menu.es?mid=b10201000000",
+      "sha256": "7da484bcabf9d335a6be3c056b4d3849de7d18c593a31c63d3042bc5d83d448b"
+    },
+    "discount": {
+      "url": "https://www.ksponco.or.kr/sports/menu.es?mid=b10205000000",
+      "sha256": "77b76b34addf76c24dae9510ad5ad100975235d11f8be3a64e10a9abc403c62e"
+    }
+  }
+}

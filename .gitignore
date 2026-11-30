@@ -1,0 +1,11 @@
+node_modules/
+.DS_Store
+*.env
+*.key
+web-dist/
+data/raw/
+data/runtime/
+__pycache__/
+playwright-report/
+test-results/
+reports/

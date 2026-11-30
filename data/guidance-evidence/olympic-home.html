@@ -1,0 +1,914 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width,initial-scale=1.0">
+    <meta name="title" content="올림픽공원스포츠센터 홈페이지 입니다." />
+    <meta name="description" content="올림픽공원스포츠센터 홈페이지 입니다." />
+    <meta name="keyword" />
+    <meta name="author" content="올림픽공원스포츠센터 홈페이지 입니다." />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="올림픽공원스포츠센터 홈페이지 입니다." />
+    <meta property="og:title" content="올림픽공원스포츠센터 홈페이지 입니다." />
+    <meta property="og:url" content="https://www.ksponco.or.kr/sports/olparksportsnull?null" />
+    <meta property="og:description" content="올림픽공원스포츠센터 홈페이지 입니다." />
+
+    
+    <title>올림픽공원스포츠센터 홈페이지 입니다.</title>
+
+    <link rel="apple-touch-icon-precomposed" sizes="57x57" href="/sports/resources/img/common/apple-touch-icon-57x57.png">
+    <link rel="icon" type="image/png" href="/sports/img/common/favicon-16x16.png" sizes="16x16">
+    <link rel="stylesheet" href="/sports/css/common.css">
+    <link rel="stylesheet" href="/sports/css/webfonts.css">
+    <link rel="stylesheet" href="/sports/css/layout.css">
+    <link rel="stylesheet" href="/sports/js/mCustomScrollbar/jquery.mCustomScrollbar.min.css">
+    <script src="/sports/jquery/jquery-3.2.1.min.js"></script>
+    
+        <link rel="stylesheet" href="/sports/css/main.css">
+        <link rel="stylesheet" href="/sports/css/olparksports.css">
+        <script src="/sports/js/main.js"></script>
+    
+    <script src="/sports/jquery/slick.min.js"></script>
+    <script src="/sports/js/func.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/css-vars-ponyfill@2"></script>
+    <script src="/sports/js/common.js"></script>
+    <script src="/sports/js/mCustomScrollbar/jquery.mCustomScrollbar.concat.min.js"></script>
+
+    <!--[if lt IE 9]>
+    <script src="/sports/js/html5.js" />
+    <![endif]-->
+    <link rel="stylesheet" href="/sports/css/printArea.css" media="print" />
+    <link rel="shortcut icon" href="/sports/favicon.ico" type="image/x-icon" />
+    <link rel="apple-touch-icon-precomposed" href="/sports/favicon_m.png" />
+
+</head>
+<body>
+<div id="skipNav">
+    <a href="#content">본문으로 바로가기</a>
+    <a href="#gnb">주메뉴 바로가기</a>
+    <a href="#quick">주메뉴 바로가기</a>
+</div>
+
+
+<script type="text/javascript">
+    if(getCookie("modalLayer") == "done" ) {
+        document.getElementById("modalLayer").style.display = "none";
+    }
+</script>
+
+<script type="text/javascript">
+    if(getCookie("eventHeadPop") == "done" ) {
+        document.getElementById("eventHeadPop").style.display = "none";
+    }
+</script>
+<div class="event_foot_pop" id="eventFootPop">
+    <div class="item_list">
+        
+            <a href="https://www.ksponco.or.kr/sports/board.es?mid=a60303000000&amp;bid=0081" target="_self" class="item">
+                <img src="/sports/upload/popup/a6/20250225195438584.png" onerror="this.src=&#39;/sports/error/img/noimage.jpg&#39;" alt="자주 묻는 질문" />
+            </a>
+        
+            <a href="https://www.ksponco.or.kr/olympicpark/menu.es?mid=a20111000000" target="_blank" title="새창" class="item">
+                <img src="/sports/upload/popup/a6/20240507150705183.jpg" onerror="this.src=&#39;/sports/error/img/noimage.jpg&#39;" alt="올림픽공원 주차장 혼잡도 안내" />
+            </a>
+        
+    </div>
+    <div class="popup_close">
+        <span class="custom-input"><input type="checkbox" name="check_event_foot" id="check_event_foot" onclick="check_close('check_event_foot', 'eventFootPop');"><label for="check_event_foot">7일간 보지 않기</label></span>
+        <button type="button" class="popup_close_btn" onclick="closeLayer('eventFootPop'); return false;"><span class="sr-only">닫기</span> <i class="xi-close-thin"></i></button>
+    </div>
+</div>
+<script type="text/javascript">
+    if(getCookie("eventFootPop") == "done" ) {
+        document.getElementById("eventFootPop").style.display = "none";
+    }
+</script>
+
+<div id="wrap">
+    <!--<th:block th:if="${#strings.isEmpty(param.mid)}">
+        <th:block th:text="${#servletContext.getRequestDispatcher('/popupCheck.es?sid=' + siteDetail.sid).include(#request,#response)}" />
+        <th:block th:text="${#servletContext.getRequestDispatcher('/hotissueCheck.es').include(#request,#response)}" />
+    </th:block>
+    <th:block th:include="~{__${site_url}__/etc_menu::innerbody}" />-->
+    <header class="header">
+        <div class="gnb_site">
+            <div class="container">
+                
+<nav class="site_area">
+    <div class="list">
+        <a href="/"><span>한국체육산업개발(주)</span></a>
+        <a href="/olympicpark"><span>올림픽공원</span></a>
+        <a href="/sports"><span>스포츠센터</span></a>
+        <a href="/boatracepark"><span>미사경정공원</span></a>
+        <!--
+        <a href="/edu"><span>평생교육원</span></a>
+        -->
+        <a href="/lib"><span>지샘터도서관</span></a>
+        <a href="/recruit"><span>KSPO&amp;CO채용</span></a>
+        <a href="/onlinesports"><span>온라인스포츠센터</span></a>
+        <a href="/online" target="_blank"><span>온라인예약</span></a>
+        <a href="/culture/" target="_blank"><span>대관예약</span></a>
+        <a href="/spm" target="_blank"><span>수강신청</span></a>
+        <a href="/programProposal?mid=a10201060000"><span>프로그램제안</span></a>
+    </div>
+</nav>
+<nav class="site_area_mobile">
+    <a href="#siteAreaMobile" class="title" title="패밀리사이트열기">한국체육산업개발<i class="xi-angle-down-min"></i></a>
+    <div class="list_wrap" id="siteAreaMobile">
+        <div class="represent">
+            <a href="/"><img src="/sports/img/common/gnb_site_represent.svg" alt=""><span>한국체육산업개발(주)</span></a>
+            <button type="button"><i class="xi-angle-down-min"></i></button>
+        </div>
+        <div class="list">
+            <ul class="group1">
+                <li><a href="/olympicpark"><span>올림픽공원</span></a></li>
+                <li><a href="/boatracepark"><span>미사경정공원</span></a></li>
+                <!-- <li><a href="/edu"><span>평생교육원</span></a></li> -->
+                <li><a href="/lib"><span>지샘터도서관</span></a></li>
+                <li><a href="/recruit"><span>KSPO&CO채용</span></a></li>
+                <li><a href="/onlinesports"><span>온라인스포츠센터</span></a></li>
+                <li><a href="/online" target="_blank"><span>온라인예약</span></a></li>
+                <li><a href="/culture/" target="_blank"><span>대관예약</span></a></li>
+                <li><a href="/programProposal?mid=a10201060000"><span>프로그램제안</span></a></li>
+            </ul>
+            <ul class="group2">
+                <li><a href="/sports"><span>스포츠센터</span></a></li>
+                <li><a href="/sports/olparkswim"><span>올림픽수영장</span></a></li>
+                <li><a href="/sports/olparksports"><span>올림픽공원스포츠센터</span></a></li>
+                <li><a href="/sports/olparktennis"><span>올림픽테니스장</span></a></li>
+                <li><a href="/sports/olparksoccer"><span>올팍축구장</span></a></li>
+                <li><a href="/sports/ilsansports"><span>일산올림픽스포츠센터</span></a></li>
+                <li><a href="/sports/bundangsports"><span>분당올림픽스포츠센터</span></a></li>
+                <li><a href="/spm" target="_blank"><span>온라인수강신청</span></a></li>
+            </ul>
+        </div>
+    </div>
+</nav>
+                <div class="gnb_util login">
+                    <ul class="nav">
+                        
+                        
+                        
+
+                        
+                            <li><a href="/memberLogin.es?mid=a10801000000"><i class="icon_login"></i><span>로그인</span></a></li>
+                            <li><a href="/join.es?mid=a10802000000"><i class="icon_join"></i><span>회원가입</span></a></li>
+                        
+                    </ul>
+                </div>
+            </div>
+            <!-- //container -->
+        </div>
+        <!-- //gnb_site -->
+
+        <div class="gnb_area">
+            <div class="container">
+                <h1 class="logo">
+                    <a href="/sports/olparksports" class="link"><span class="sr-only">올림픽공원스포츠센터</span></a>
+                </h1>
+                <div class="gnb_wrap">
+                    <nav class="nav" id="gnb">
+                        <h2 class="pop_title">사이트맵</h2>
+                        <span class="pop_eng_title" lang="en">Site map</span>
+                        
+<!-- eCMS v3.0 Generator Start. -->
+<ul id="head_menu" class="topmenu">
+    <li class="depth1">
+        <a href="/sports/menu.es?mid=a60101000000">
+            <span>종목/강좌</span>
+        </a>
+        <div class="submenu">
+            <div class="title_area">
+                <h3 class="title">종목/강좌</h3>
+            </div>
+            <ul class="depth2">
+                <li>
+                    <a href="/sports/menu.es?mid=a60101000000">
+                        강좌안내
+                    </a>
+                </li>
+                <li>
+                    <a href="/sports/menu.es?mid=a60102000000">
+                        강사소개
+                    </a>
+                </li>
+                <li>
+                    <a href="/onlinesports/list?mid=b60300000000&amp;siteCg=OSC1002" target="_blank" rel="noopener noreferrer" title="새창으로 이동" class="linkWindow">
+                        동영상 강좌
+                    </a>
+                </li>
+                <li>
+                    <a href="/webzine/leaflet/olparksports/ebook/index.html" target="_blank" rel="noopener noreferrer" title="새창으로 이동" class="linkWindow">
+                        모바일 리플렛
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </li>
+    <li class="depth1">
+        <a href="/sports/menu.es?mid=a60201000000">
+            <span>이용안내</span>
+        </a>
+        <div class="submenu">
+            <div class="title_area">
+                <h3 class="title">이용안내</h3>
+            </div>
+            <ul class="depth2">
+                <li>
+                    <a href="/sports/menu.es?mid=a60201000000">
+                        회원등록안내
+                    </a>
+                </li>
+                <li>
+                    <a href="/sports/menu.es?mid=a60203000000">
+                        요금/시간안내
+                    </a>
+                </li>
+                <li>
+                    <a href="/sports/menu.es?mid=a60204000000">
+                        일일입장안내
+                    </a>
+                </li>
+                <li>
+                    <a href="/sports/menu.es?mid=a60205000000">
+                        할인안내
+                    </a>
+                </li>
+                <li>
+                    <a href="/sports/menu.es?mid=a60206000000">
+                        환불/탈퇴/변경
+                    </a>
+                </li>
+                <li>
+                    <a href="/sports/menu.es?mid=a60207000000">
+                        강습장 출입안내
+                    </a>
+                </li>
+                <li>
+                    <a href="/sports/menu.es?mid=a60202000000">
+                        준수/안전수칙
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </li>
+    <li class="depth1">
+        <a href="/sports/menu.es?mid=a60301000000">
+            <span>커뮤니티</span>
+        </a>
+        <div class="submenu">
+            <div class="title_area">
+                <h3 class="title">커뮤니티</h3>
+            </div>
+            <ul class="depth2">
+                <li>
+                    <a href="/sports/menu.es?mid=a60301000000">
+                        공지사항
+                    </a>
+                </li>
+                <li>
+                    <a href="/sports/menu.es?mid=a60302000000">
+                        이벤트
+                    </a>
+                </li>
+                <li>
+                    <a href="/sports/menu.es?mid=a60303000000">
+                        자주묻는 질문
+                    </a>
+                </li>
+                <li>
+                    <a href="/sports/menu.es?mid=a60307000000">
+                        Q&amp;A
+                    </a>
+                </li>
+                <li>
+                    <a href="/sports/menu.es?mid=a60305000000">
+                        포토 갤러리
+                    </a>
+                </li>
+                <li>
+                    <a href="/sports/board.es?mid=a60306000000&amp;bid=0094&amp;cg_cd=C03">
+                        유실물센터
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </li>
+    <li class="depth1">
+        <a href="/sports/menu.es?mid=a60401000000">
+            <span>모집</span>
+        </a>
+        <div class="submenu">
+            <div class="title_area">
+                <h3 class="title">모집</h3>
+            </div>
+            <ul class="depth2">
+                <li>
+                    <a href="/sports/menu.es?mid=a60401000000">
+                        모집공고
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </li>
+    <li class="depth1">
+        <a href="/sports/menu.es?mid=a60501000000">
+            <span>센터소개</span>
+        </a>
+        <div class="submenu">
+            <div class="title_area">
+                <h3 class="title">센터소개</h3>
+            </div>
+            <ul class="depth2">
+                <li>
+                    <a href="/sports/menu.es?mid=a60501000000">
+                        인사말
+                    </a>
+                </li>
+                <li>
+                    <a href="/sports/menu.es?mid=a60502000000">
+                        시설안내
+                    </a>
+                </li>
+                <li>
+                    <a href="/sports/menu.es?mid=a60503000000">
+                        업무별 연락처
+                    </a>
+                </li>
+                <li>
+                    <a href="/sports/menu.es?mid=a60505000000">
+                        찾아오시는 길
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </li>
+</ul>
+<!-- eCMS v3.0 Generator End. -->
+
+                        <button type="button" class="pop_close"><i class="xi-close"></i><span class="sr-only">전체메뉴 레이어 닫기</span></button>
+                    </nav>
+                </div>
+                <!-- //gnb_wrap  -->
+                <div class="btn_wrap">
+                    <button class="btn_sch_open">
+                        <i class="xi-search"></i><span class="sr-only">검색버튼</span><!-- 모바일 검색버튼-->
+                    </button>
+                    <div class="sch_layer">
+                        <!-- <form class="sch_form" name="sch_form" id="schForm" action="/totalSearch"> -->
+                        <form class="sch_form" name="sch_form" id="schForm" action="https://www.ksponco.or.kr/search/front/Search.jsp">
+                            <label for="allKeyWord" class="title sr-only">통합검색</label>
+                            <input type="text" name="qt" id="allKeyWord" placeholder="검색어를 입력해주세요">
+                            <button id="btnSch" class="btn_sch">
+                                <i class="xi-search"></i><span class="sr-only">검색버튼</span>
+                            </button>
+                        </form>
+                        <button type="button" class="btn_sch_close">
+                            <i class="xi-close-thin"></i><span class="sr-only">검색 닫기</span>
+                        </button>
+                    </div><!-- //sch_layer -->
+                    <button type="button" class="btn_allmenu"><span class="sr-only">전체메뉴보기</span><i class="icon" aria-hidden="true"></i></button>
+                </div>
+                <!-- //btn_wrap -->
+            </div>
+            <!-- //container -->
+        </div>
+        <!-- //gnb_area -->
+    </header>
+
+    <main class="main">
+        
+            
+    <div id="quick" class="quick">
+        <h2 class="sr-only">Quick</h2>
+        <nav>
+            <ul>
+    <li class="item_1">
+        <a href="https://www.ksponco.or.kr/sports/courses?mid=a60101000000"
+           target="_self"
+        >
+		<i aria-hidden="true" style="background-image:url(/sports/upload/quick/a6/20220627172139762.png)"></i><span>프로그램안내</span>
+        </a>
+    </li>
+    <li class="item_2">
+        <a href="https://www.ksponco.or.kr/sports/menu.es?mid=a60205000000"
+           target="_self"
+        >
+		<i aria-hidden="true" style="background-image:url(/sports/upload/quick/a6/20220627172144804.png)"></i><span>할인안내</span>
+        </a>
+    </li>
+    <li class="item_3">
+        <a href="https://www.ksponco.or.kr/sports/menu.es?mid=a60401000000"
+           target="_self"
+        >
+		<i aria-hidden="true" style="background-image:url(/sports/upload/quick/a6/20220627172150613.png)"></i><span>모집공고</span>
+        </a>
+    </li>
+    <li class="item_4">
+        <a href="https://www.ksponco.or.kr/sports/board.es?mid=a60303000000&amp;bid=0081"
+           target="_self"
+        >
+		<i aria-hidden="true" style="background-image:url(/sports/upload/quick/a6/20220627172155356.png)"></i><span>자주묻는질문</span>
+        </a>
+    </li>
+    <li class="item_5">
+        <a href="https://www.ksponco.or.kr/sports/menu.es?mid=a60505000000"
+           target="_self"
+        >
+		<i aria-hidden="true" style="background-image:url(/sports/upload/quick/a6/20220627172200590.png)"></i><span>찾아오시는길</span>
+        </a>
+    </li>
+
+
+    
+    
+    
+    
+    
+</ul>
+
+
+        </nav>
+    </div>
+
+            <!-- //quick -->
+            <div class="acctoggle">
+                <button type="button" class="acctoggle_contrast">
+                    <i class="xi-contrast"></i>
+                    <span>흑백<br>모드</span>
+                </button>
+                <button type="button" class="acctoggle_fontsize">
+                    <i class="xi-text-size"></i>
+                    <span>글자<br>크기</span>
+                </button>
+            </div>
+            <!-- //acctoggle -->
+        
+        <div id="content">
+            
+    
+
+<div class="section section01 visual_section">
+    <h2 class="sr-only">visual_section</h2>
+    <div class="container">
+        <!-- 비주얼 콘텐츠 영역 -->
+
+        <div class="visual">
+            <div class="list">
+	<p class="item">
+		<!-- <a th:with="url=${#strings.isEmpty(rs.link_url) ? '#' : rs.link_url}" th:href="${url}" th:target="${rs.target}" th:title="${rs.target eq '_blank' ? '새창' : ''}" th:rel="${rs.target eq '_blank' ? 'noopener' : ''}"/>
+			<img th:src="@{/upload/visual/__${rs.sid}__/__${rs.img}__}" th:alt="${rs.title}" th:attr="onerror=|this.onerror=null; this.src='@{/error/img/noimage.jpg}'|" />
+		</a> -->
+		
+		
+			<a href="/sports/board.es?mid=a60301000000&amp;bid=0005&amp;list_no=81348&amp;act=view" target="_self"/>
+				<img src="/sports/upload/visual/a6/20250715144735679.png" alt="온라인수강신청 방법 안내" onerror="this.onerror=null; this.src=&#39;/sports/error/img/noimage.jpg&#39;" />
+			</a>
+			
+		
+	</p>
+	<p class="item">
+		<!-- <a th:with="url=${#strings.isEmpty(rs.link_url) ? '#' : rs.link_url}" th:href="${url}" th:target="${rs.target}" th:title="${rs.target eq '_blank' ? '새창' : ''}" th:rel="${rs.target eq '_blank' ? 'noopener' : ''}"/>
+			<img th:src="@{/upload/visual/__${rs.sid}__/__${rs.img}__}" th:alt="${rs.title}" th:attr="onerror=|this.onerror=null; this.src='@{/error/img/noimage.jpg}'|" />
+		</a> -->
+		
+		
+			<a href="/sports/board.es?mid=a60301000000&amp;bid=0005&amp;list_no=78914&amp;act=view" target="_self"/>
+				<img src="/sports/upload/visual/a6/20250102092210646.png" alt="스포츠센터 다자녀 할인제도 확대 안내" onerror="this.onerror=null; this.src=&#39;/sports/error/img/noimage.jpg&#39;" />
+			</a>
+			
+		
+	</p>
+	<p class="item">
+		<!-- <a th:with="url=${#strings.isEmpty(rs.link_url) ? '#' : rs.link_url}" th:href="${url}" th:target="${rs.target}" th:title="${rs.target eq '_blank' ? '새창' : ''}" th:rel="${rs.target eq '_blank' ? 'noopener' : ''}"/>
+			<img th:src="@{/upload/visual/__${rs.sid}__/__${rs.img}__}" th:alt="${rs.title}" th:attr="onerror=|this.onerror=null; this.src='@{/error/img/noimage.jpg}'|" />
+		</a> -->
+		
+		
+			<a href="https://chatbot.ksponco.ieabot.com/sports/olparksports?company=올림픽공원스포츠센터" target="_blank" title="새창" rel="noopener"/>
+				<img src="/sports/upload/visual/a6/20250915152554752.jpg" alt="스포츠센터 챗봇 바로가기" onerror="this.onerror=null; this.src=&#39;/sports/error/img/noimage.jpg&#39;" />
+			</a>
+			
+		
+	</p>
+	<p class="item">
+		<!-- <a th:with="url=${#strings.isEmpty(rs.link_url) ? '#' : rs.link_url}" th:href="${url}" th:target="${rs.target}" th:title="${rs.target eq '_blank' ? '새창' : ''}" th:rel="${rs.target eq '_blank' ? 'noopener' : ''}"/>
+			<img th:src="@{/upload/visual/__${rs.sid}__/__${rs.img}__}" th:alt="${rs.title}" th:attr="onerror=|this.onerror=null; this.src='@{/error/img/noimage.jpg}'|" />
+		</a> -->
+		
+		
+			<a href="https://www.ksponco.or.kr/sports/board.es?mid=a60301000000&amp;bid=0005&amp;list_no=75032&amp;act=view" target="_self"/>
+				<img src="/sports/upload/visual/a6/20230918153042578.png" alt="첫 이용회원(신규회원)을 위한 입장가이드" onerror="this.onerror=null; this.src=&#39;/sports/error/img/noimage.jpg&#39;" />
+			</a>
+			
+		
+	</p>
+	
+	
+	
+	
+	
+</div>
+
+
+        </div>
+
+        <p class="cscenter">
+    <span class="txt">
+        <strong>고객지원</strong>
+        <small>매월 두번째 일요일 휴관</small>
+    </span>
+    <span class="btn">
+        <a class="btn type" href="https://chatbot.ksponco.ieabot.com/sports/olparksports?company=올림픽공원스포츠센터" onclick="window.open(this.href, '_blank', 'width=420, height=720, scrollbars=1'); return false;" title="새창으로 열림">
+            <img src="/sports/img/main/chatbot_sports.png" alt="">스포츠센터 챗봇
+        </a>
+        <!--
+        <a class="btn type" href="https://chatbot.gov.kt-aicc.com/client/ACTIVE/simulator.html?botCode=GCL-05-C-00000005&channelId=86ab42e0493841d2886422d484dcf18e&userKey=올림픽&callForwardingNumber=" onclick="window.open(this.href, '_blank', 'width=420, height=720, scrollbars=1'); return false;" title="새창으로 열림">
+            <img src="/sports/img/main/chatbot_sports.png" alt="">스포츠센터 챗봇
+        </a>
+        -->
+    </span>
+</p>
+
+        <article class="guide">
+            <h3 class="title">안내 및 조회</h3>
+            <ul>
+                <li>
+                    <a href="/sports/menu.es?mid=a60203000000">
+                        <i><img src="/sports/img/olparksports/guide1.png" alt=""></i>
+                        <span>요금/시간안내</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="/sports/menu.es?mid=a60204000000">
+                        <i><img src="/sports/img/olparksports/guide2.png" alt=""></i>
+                        <span>일일입장안내</span>
+                    </a>
+                </li>
+                <li>
+					<a href="/spm/reservationStatus/waitList.do?scId=1" onclick="window.open(this.href, 'swimming', 'width=1000,height=800,scrollbars=1'); return false;">
+						<i><img src="/sports/img/olparksports/guide3.png" alt=""></i>
+                        <span>실시간등록현황</span>
+                    </a>
+                    <!-- <a href="#" onclick="alert('실시간 등록현황 제공을 임시 중단하오니\n회원 여러분들의 양해와 협조 부탁드립니다.'); return false;">
+                        <i><img th:src="@{/img/olparksports/guide3.png}" src="../../../resources/img/main/guide3.png" alt=""></i>
+                        <span>실시간등록현황</span>
+                    </a> -->
+                </li>
+            </ul>
+            <div class="btn">
+                <a class="online_class" href="/spm/index.do" target="_blank">온라인 수강신청 바로가기</a>
+            </div>
+
+            <!-- <a th:href="@{/menu.es?mid=a60105000000}" class="more">실시간 등록현황</a> -->
+        </article>
+
+        <ul class="icon">
+            <li>
+                <a href="/sports/menu.es?mid=a60201000000" class="type1">
+                    <em>회원</em>
+                    <i><img src="/sports/img/main/icon1.png" alt=""><img src="/sports/img/main/icon1.png" alt=""></i>
+                    <span>회원등록안내</span>
+                </a>
+            </li>
+            <li>
+                <a href="/sports/menu.es?mid=a60202000000" class="type1">
+                    <em>회원</em>
+                    <i><img src="/sports/img/main/icon2.png" alt=""><img src="/sports/img/main/icon2.png" alt=""></i>
+                    <span>준수/안전수칙</span>
+                </a>
+            </li>
+            <li>
+                <a href="/sports/menu.es?mid=a60102000000" class="type2">
+                    <!-- <em>10월</em> -->
+                    <i><img src="/sports/img/olparksports/icon3.png" alt=""><img src="/sports/img/olparksports/icon3.png" alt=""></i>
+                    <span>강사안내</span>
+                </a>
+            </li>
+            <li>
+                <a href="/onlinesports/list?mid=b60300000000&siteCg=OSC1002" target="_blank">
+                    <i><img src="/sports/img/main/icon4.png" alt=""><img src="/sports/img/main/icon4.png" alt=""></i>
+                    <span>동영상강좌</span>
+                </a>
+            </li>
+            <li>
+                <a href="/sports/menu.es?mid=a60505000000#tab3">
+                    <i><img src="/sports/img/main/icon5.png" alt=""><img src="/sports/img/main/icon5.png" alt=""></i>
+                    <span>주차안내</span>
+                </a>
+            </li>
+            <li>
+                <a href="/sports/menu.es?mid=a60502000000">
+                    <i><img src="/sports/img/main/icon6.png" alt=""><img src="/sports/img/main/icon6.png" alt=""></i>
+                    <span>시설안내</span>
+                </a>
+            </li>
+            <li>
+                <a href="/sports/menu.es?mid=a60305000000">
+                    <i><img src="/sports/img/olparksports/icon7.png" alt=""><img src="/sports/img/olparksports/icon7.png" alt=""></i>
+                    <span>포토갤러리</span>
+                </a>
+            </li>
+            <li>
+                <a href="/sports/menu.es?mid=a60505000000">
+                    <i><img src="/sports/img/main/icon8.png" alt=""><img src="/sports/img/main/icon8.png" alt=""></i>
+                    <span>오시는길</span>
+                </a>
+            </li>
+        </ul>
+    </div>
+    <!-- //container -->
+</div>
+<!-- //section01 -->
+<div class="contents_section">
+    <section class="section section02">
+        <h2 class="sr-only">section02</h2>
+        <div class="container">
+            <article class="group notice">
+                <h3 class="title">공지사항</h3>
+                <ul class="list">
+	
+		<!--		<fmt:parseDate value="${rs.reg_date}" var="reg_date" pattern="yyyyMMdd"/>-->
+		<li>
+			<a href="/sports/board.es?mid=a60301000000&amp;bid=0005&amp;list_no=85893&amp;act=view">
+				<em>공지</em>
+				<strong>
+					스포츠센터 회원이용약관 개정 안내
+				</strong>
+				
+					<i class="new">새 글</i>
+				
+				<span>
+					2026-11-20
+				</span>
+			</a>
+		</li>
+		<li>
+			<a href="/sports/board.es?mid=a60301000000&amp;bid=0005&amp;list_no=85844&amp;act=view">
+				<em>공지</em>
+				<strong>
+					스포츠교실 12월 회원모집 안내
+				</strong>
+				
+				<span>
+					2026-11-17
+				</span>
+			</a>
+		</li>
+		<li>
+			<a href="/sports/board.es?mid=a60301000000&amp;bid=0005&amp;list_no=85878&amp;act=view">
+				<strong>
+					댄스스포츠 진도표(2026년 12월~2027년 2월)
+				</strong>
+				
+				<span>
+					2026-11-19
+				</span>
+			</a>
+		</li>
+		<li>
+			<a href="/sports/board.es?mid=a60301000000&amp;bid=0005&amp;list_no=85784&amp;act=view">
+				<strong>
+					올림픽공원스포츠센터 11월 무료 원데이클래스 운영 안내
+				</strong>
+				
+				<span>
+					2026-11-11
+				</span>
+			</a>
+		</li>
+	
+	
+	
+	
+	
+</ul>
+                <a href="/sports/menu.es?mid=a60301000000" class="more">더보기</a>
+            </article>
+
+            <article class="group popupzone">
+                <h3 class="title">팝업존</h3>
+                <div class="list">
+	<p class="item"><a href="https://www.ksponco.or.kr/programProposal?mid=a10201060000" target="_blank" title="새창" rel="noopener"><img src="/sports/upload/popupzone/a6/20250102140525800.jpg" onerror="this.src=&#39;/sports/error/img/noimage.jpg&#39;" alt="스포츠센터 프로그램 운영제안" /></a></p>
+	<p class="item"><a href="https://www.instagram.com/olpark_sc/" target="_blank" title="새창" rel="noopener"><img src="/sports/upload/popupzone/a6/20260304134035979.jpg" onerror="this.src=&#39;/sports/error/img/noimage.jpg&#39;" alt="올림픽공원스포츠센터의 다양한 소식이 궁금하다면?" /></a></p>
+
+	
+	
+	
+</div>
+
+
+            </article>
+        </div><!-- //container -->
+    </section>
+    <section class="section section03">
+        <h2 class="sr-only">section03</h2>
+        <div class="container">
+            <article class="group class">
+                <h3 class="title">추천강좌</h3>
+                
+    <div class="list" data-slick='{"variableWidth": true }'>
+        <div class="item">
+            <a href="/sports/courses/195?mid=a60101000000">
+                <i><img src="/sports/files/view?id=72698c5a-859f-4795-94d9-dd68c147ff59&amp;seq=5" alt="로드사이클"></i>
+                <strong>로드사이클</strong>
+                <span>로드사이클은 자전거를 개인의 몸에 맞추는 피팅, 효율적인 페달링, 호흡 테크닉 등을 배울 수 있는 프로그램입니다. 개인 자전거를 평롤러, 고정롤러를 이용하여 실내에서 눈, 비, 미세먼지에 영향을 받지 않고 사이클을 즐길 수 있는 프로그램입니다.</span>
+            </a>
+        </div>
+        <div class="item">
+            <a href="/sports/courses/71?mid=a60101000000">
+                <i><img src="/sports/files/view?id=b5f3aef8-ac71-478a-928c-908ec4e9f5bb&amp;seq=1" alt="댄스로빅"></i>
+                <strong>댄스로빅</strong>
+                <span>댄스로빅은 일정 시간 동안 몸 안에 최대한 많은 양의 산소를 공급함으로써 폐와 심장의 기능을 촉진시켜 신체건강을 증진시키는 유산소 운동이자 전신 운동입니다</span>
+            </a>
+        </div>
+        <div class="item">
+            <a href="/sports/courses/79?mid=a60101000000">
+                <i><img src="/sports/files/view?id=226aee9a-f2c4-4452-a03f-f72d73353536&amp;seq=1" alt="배드민턴"></i>
+                <strong>배드민턴</strong>
+                <span>배드민턴은 공이 날아오는 방향으로 빠르게 움직여 민첩성과 집중력 향상에 큰 도움을 주고 공을 치는 격한 움직임으로 스트레스 해소에 탁월합니다. 또한 고강도의 무산소 운동과 유산소 운동을 동시에 하는 전신운동으로 호흡 순환계 발달에 큰 효과를 주는 운동입니다.</span>
+            </a>
+        </div>
+        <div class="item">
+            <a href="/sports/courses/80?mid=a60101000000">
+                <i><img src="/sports/files/view?id=16aaf079-a1b0-428b-91c0-e6c939e2a3bb&amp;seq=1" alt="탁구"></i>
+                <strong>탁구</strong>
+                <span>탁구는 부상위험이 적은 안전한 운동 중 하나로 공의 방향과 속도를 가늠하는 두뇌 운동이기 때문에 순발력과 반응시간, 판단력이 좋아져 치매 예방에 도움을 줍니다. 또한 전신 운동으로서 근지구력을 기르는데 탁월한 운동입니다.</span>
+            </a>
+        </div>
+        <div class="item">
+            <a href="/sports/courses/72?mid=a60101000000">
+                <i><img src="/sports/files/view?id=b957b968-b38f-46d2-b708-d740d138cf0a&amp;seq=1" alt="당구"></i>
+                <strong>당구</strong>
+                <span>당구는 지적 흥미를 유발하는 두뇌게임의 성격이 강하고 과격하지 않아, 남녀노소 누구나 즐길 수 있는 품위 있는 레저스포츠입니다. 올림픽공원스포츠센터는 성인 남성은 물론 여성이나 청소년들이 당구의 기본기를 체계적으로 익히며 당구를 즐길 수 있도록 체계적인 강습 프로그램을 운영하고 있습니다.</span>
+            </a>
+        </div>
+        <div class="item">
+            <a href="/sports/courses/77?mid=a60101000000">
+                <i><img src="/sports/files/view?id=2a407e00-634e-4c3b-8216-4f1155f82143&amp;seq=1" alt="골프"></i>
+                <strong>골프</strong>
+                <span>골프는 최대 45.93g의 작은 공을 클럽[골프채]로 쳐서 홀 안에 집어 넣는 스포츠로, 상대방보다 적은 타수로 공을 홀에 넣기만 하면 이기는 경기입니다. 얼핏 생각하기에 매우 단순해 보이지만, 골프는 경기 내내 예측할 수 없는 장애물에 봉착하게 된다는 점에서 흔히 인생에 비유됩니다. 소재와 모양, 용도가 다른 14개의 클럽과 18개의 홀, 날씨와 같은 자연환경, 그리고 저마다 갈고닦은 기량으로 무장한 상대 골퍼들, 이 모두를 이겨내야 승리의 기쁨을 맛볼 수 있습니다.</span>
+            </a>
+        </div>
+        <div class="item">
+            <a href="/sports/courses/81?mid=a60101000000">
+                <i><img src="/sports/files/view?id=d1b2adea-575c-4d4b-99ca-edd028eadf09&amp;seq=1" alt="헬스"></i>
+                <strong>헬스</strong>
+                <span>헬스는 유연성 향상 및 운동상해 예방을 위한 스트레칭과 체조, 무산소 운동인 웨이트 트레이닝(weight training), 그리고 조깅, 사이클 등의 유산소 운동을 병행함으로써 건강하고 균형 잡힌 신체를 가꾸는 데 기본이 되는 운동입니다.</span>
+            </a>
+        </div>
+        <div class="item">
+            <a href="/sports/courses/75?mid=a60101000000">
+                <i><img src="/sports/files/view?id=286f54f5-cff4-4a77-b65e-61ca24a9628d&amp;seq=2" alt="검도"></i>
+                <strong>검도</strong>
+                <span>검도는 죽도를 이용하여 상대방을 가격함으로써 승부를 겨루는 투기 스포츠입니다. 경기는 단체전(5인조, 7인조)과 개인전으로 구분되는데, 죽도로 상대방의 유효격자 부위(머리, 손목, 허리, 목)을 정확하게 가격하면 득점으로 인정되며, 제한시간(5분 원칙) 내에 두 판을 먼저 이겨야 승리합니다. 검도는 발을 끊임없이 움직이기 때문에 다리와 엉덩이의 근육 사용량이 많아 힙업 등의 하체발달에 효과를 얻을 수 있습니다. *수강 시 개인 장비 지참 필요</span>
+            </a>
+        </div>
+        <div class="item">
+            <a href="/sports/courses/74?mid=a60101000000">
+                <i><img src="/sports/files/view?id=fe478072-5459-4215-ad75-faea77cd0be6&amp;seq=1" alt="요가"></i>
+                <strong>요가</strong>
+                <span>요가는 명상과 호흡, 스트레칭 등이 결합된 복합적인 심신 수련 방법으로 긴장과 스트레스를 해소하고 몸과 마음의 건강을 유지할 수 있도록 도와주는 생활스포츠입니다. 요가는 몸의 군살을 제거해주고 라인을 날씬하게 잡아주는데 도움을 줍니다. 또한 유연성 및 자세교정, 혈액순환에도 도움이 되고 심신을 안정시키는 효과까지 있는 운동입니다.</span>
+            </a>
+        </div>
+        <div class="item">
+            <a href="/sports/courses/78?mid=a60101000000">
+                <i><img src="/sports/files/view?id=94d85c34-0498-4edf-b472-eccb1ffc09f8&amp;seq=4" alt="댄스스포츠"></i>
+                <strong>댄스스포츠</strong>
+                <span>댄스스포츠는 모던댄스와 라틴댄스로 나뉘며, 모던댄스(modern dance)는 왈츠, 비엔나왈츠, 탱고, 퀵스텝, 폭스트롯으로 구분되어 체지방 감량과 자세교정 효과가 탁월해 품위 있고 아름다운 몸매를 가꾸는데 효과적이며, 라틴댄스는 룸바, 차차차, 삼바, 파소도블레, 자이브 등을 쉽고 재미있게 배울 수 있는 프로그램으로 운동량이 많아 체지방 감량에 탁월한 효과와 스트레스를 해소하고 생활의 활력을 유지하는 데 큰 도움을 줍니다.</span>
+            </a>
+        </div>
+    </div>
+    
+
+            </article>
+        </div>
+        <!-- //container -->
+    </section>
+</div>
+<!-- //content_section -->
+
+
+
+        </div>
+        <!-- //content -->
+        
+            <button type="button" class="go_top"><i class="xi-arrow-up"></i><span>TOP</span></button>
+        
+    </main>
+    <footer class="footer">
+        
+        <div class="container">
+            <div class="footer_nav_bar">
+                <nav class="footer_nav">
+                    <a href="/" target="_blank">KSPO&CO</a>
+                    <a href="/menu.es?mid=a10701000000" target="_blank"><strong>개인정보처리방침</strong></a>
+                    <a href="/sports/menu.es?mid=a60601000000">이용약관</a>
+                    <a href="/sports/menu.es?mid=a60505000000">찾아오시는길</a>
+                    <!--<a href="https://chatbot.gov.kt-aicc.com/client/ACTIVE/simulator.html?botCode=GCL-05-C-00000005&channelId=86ab42e0493841d2886422d484dcf18e&userKey=올림픽&callForwardingNumber=" onclick="window.open(this.href, '_blank', 'width=420, height=720, scrollbars=1'); return false;">채팅상담</a>-->
+                </nav>
+                <div class="site_wrap">
+		    <div class="relate_site mr20">
+		        <a href="#" class="title" title="패밀리사이트열기">패밀리사이트<i class="xi-caret-up-min"></i></a>
+		        <ul class="list">
+	<li><a href="/sports/olparkswim">올림픽수영장</a></li>
+	<li><a href="/sports/olparktennis">올림픽테니스장</a></li>
+	<li><a href="/sports/olparksoccer">올팍축구장</a></li>
+	<li><a href="/sports/ilsansports">일산올림픽스포츠센터</a></li>
+	<li><a href="/sports/bundangsports">분당올림픽스포츠센터</a></li>
+
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+</ul>
+		    </div>
+		    <div class="relate_site">
+		        <a href="#" class="title" title="관련사이트열기">관련사이트<i class="xi-caret-up-min"></i></a>
+		        <ul class="list">
+	<li><a href="http://www.kspo.or.kr/" target="_blank" title="새창">국민체육진흥공단</a></li>
+	<li><a href="https://www.mcst.go.kr/kor/main.jsp" target="_blank" title="새창">문화체육관광부</a></li>
+	<li><a href="http://www.kcycle.or.kr/" target="_blank" title="새창">KCYCLE 경륜</a></li>
+	<li><a href="http://www.kboat.or.kr/" target="_blank" title="새창">KBOAT 경정</a></li>
+	<li><a href="https://www.parktel.co.kr/" target="_blank" title="새창">서울올림픽파크텔</a></li>
+	<li><a href="https://www.sports.re.kr/" target="_blank" title="새창">한국스포츠과학원</a></li>
+	<li><a href="https://88olympic.kspo.or.kr/" target="_blank" title="새창">서울올림픽기념관</a></li>
+	<li><a href="https://soma.kspo.or.kr/" target="_blank" title="새창">소마미술관</a></li>
+	<li><a href="https://www.ksponco.or.kr/olympicpark" target="_blank" title="새창">올림픽공원</a></li>
+	<li><a href="https://www.esongpa.or.kr/fmcs/141" target="_blank" title="새창">송파구체육문화회관</a></li>
+
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+</ul>
+		    </div>
+		</div>
+                <!-- //relate_site -->
+            </div>
+            <!-- //footer_nav -->
+            <div class="footer_cont">
+                <div class="address_group">
+                    <address>
+                        <span class="address">(05540) 서울특별시 송파구 올림픽로 424(방이동) 올림픽체조경기장 내</span>
+                        <!--<span class="tel"><strong>채팅상담 바로가기 : <a href="http://o8z36.channel.io" target="_blank">o8z36.channel.io</a></strong></span>-->
+                        <span class="tel"><strong>고객안내전화 : <a href="tel:02-2180-3772">02-2180-3772~3</a></strong></span>
+                        <span class="copyright">Copyright ⓒ KSPO&CO All rights reserved.</span>
+                    </address>
+                </div>
+                <!-- //address_group -->
+                <nav class="sns_list">
+                    <a href="https://www.facebook.com/올림픽공원스포츠센터-253985711314808" target="_blank"><i class="xi-facebook"></i><span class="sr-only">페이스북</span></a>
+                    <!-- <a href=""><i class="xi-twitter"></i><span class="sr-only">트위터</span></a> -->
+                    <a href="https://www.youtube.com/channel/UC2IcTdm1tZrg0GSWRBTlQBg" target="_blank"><i class="xi-youtube-play"></i><span class="sr-only">유투브</span></a>
+                    <!-- <a href=""><i class="xi-naver"></i><span class="sr-only">네이버</span></a>
+                    <a href=""><i class="xi-instagram"></i><span class="sr-only">인스타그램</span></a> -->
+                </nav>
+                <!-- //sns_list -->
+            </div>
+            <!-- //footer_cont -->
+            <!-- 웹로그 -->
+            <script type="text/javascript" src="//wcs.naver.net/wcslog.js"></script>
+            <script src="//wcs.naver.net/wcslog.js"></script>
+            <script type="text/javascript">
+                if(!wcs_add) var wcs_add = {};
+                wcs_add["wa"] = "20d75dabc95a940";
+                if(window.wcs) {
+                    wcs_do();
+                }
+            </script>
+        </div>
+        <!-- //container -->
+
+        <!--올림픽스포츠센터 챗봇상담 플로팅메뉴-->
+        <a href="https://chatbot.ksponco.ieabot.com/sports/olparksports?company=올림픽공원스포츠센터" onclick="window.open(this.href, '_blank', 'width=420, height=720, scrollbars=1'); return false;" title="새창으로 열림" id="chatbot-consult-btn" target="_blank" rel="noopener">
+         <img src="/sports/img/main/chatbot_sports.png" alt="챗봇상담 아이콘">
+         <span>챗봇상담</span>
+        </a>
+
+    
+    </footer>
+</div>
+
+</body>
+</html>
+

@@ -1,0 +1,189 @@
+{
+  "reviewedAt": "2026-11-27",
+  "sources": {
+    "tennis-fees": {
+      "url": "https://www.ksponco.or.kr/sports/menu.es?mid=a70202000000",
+      "kind": "html",
+      "xpath": "(//table)[1]",
+      "sha256": "8e16e3da3f4e9aba9ca133ce8e273a71dbdecab1625b7ae2cd439519b83049e1"
+    },
+    "soccer-fees": {
+      "url": "https://www.ksponco.or.kr/sports/menu.es?mid=a80202000000",
+      "kind": "html",
+      "xpath": "(//table)[1]",
+      "sha256": "0f1b3191a432b5055d0d149d4334d13fe2ae1e52a2878a888935635edec6860b"
+    },
+    "tennis-registration": {
+      "url": "https://www.ksponco.or.kr/sports/menu.es?mid=a70201000000",
+      "kind": "html",
+      "xpath": "//div[contains(@class,'list_box2')] | //h5[contains(.,'강습 대기 신청')]/following-sibling::p[1]",
+      "sha256": "9c4b4f905426083f54c8094e5a6d6d06c994412a5054f9d2cf1742e18f993db7"
+    },
+    "swim-dec": {
+      "url": "https://www.ksponco.or.kr/sports/board.es?act=view&bid=0001&list_no=85955&mid=a50301000000",
+      "kind": "html",
+      "xpath": "//div[@class='view_cont']",
+      "sha256": "3330533fed5d89b7081a0093bf79e283b08398dda588c8134db287366d8b8d1a"
+    },
+    "curriculum-swimming": {
+      "url": "https://www.ksponco.or.kr/spm/js/main.js",
+      "kind": "curriculum",
+      "variable": "courseOlympic",
+      "sha256": "ffbf81a344e2c3536c5dd9fdfaecc8fa8da32b3ca69664f4c111ca64c1b1bc53"
+    },
+    "curriculum-bundang": {
+      "url": "https://www.ksponco.or.kr/spm/js/main.js",
+      "kind": "curriculum",
+      "variable": "courseBundang",
+      "sha256": "9fb9abf943ce8b7f600f2fe3697facaacab2008a6d3b25f70c7ac661024f82d4"
+    },
+    "curriculum-ilsan": {
+      "url": "https://www.ksponco.or.kr/spm/js/main.js",
+      "kind": "curriculum",
+      "variable": "courseIlsan",
+      "sha256": "a0eda47c759ca5f174c336d7cf90ef63b33dbce012d0499c0145ad4f3601f25a"
+    },
+    "olympic-regular-closure": {
+      "url": "https://www.ksponco.or.kr/sports/olparksports",
+      "kind": "html",
+      "xpath": "//span[@class='txt']/small",
+      "sha256": "074455719eec6afb1641c374fec4d17908ad6fecba6840fc5d284a4370bfb795"
+    },
+    "ilsan-regular-closure": {
+      "url": "https://www.ksponco.or.kr/sports/ilsansports",
+      "kind": "html",
+      "xpath": "//span[@class='txt']/small",
+      "sha256": "074455719eec6afb1641c374fec4d17908ad6fecba6840fc5d284a4370bfb795"
+    },
+    "bundang-regular-closure": {
+      "url": "https://www.ksponco.or.kr/sports/bundangsports",
+      "kind": "html",
+      "xpath": "//span[@class='txt']/small",
+      "sha256": "074455719eec6afb1641c374fec4d17908ad6fecba6840fc5d284a4370bfb795"
+    }
+  },
+  "centers": [
+    {
+      "id": "tennis",
+      "name": "올림픽테니스장",
+      "sport": "테니스",
+      "emoji": "🎾",
+      "source": "tennis-fees",
+      "url": "https://www.ksponco.or.kr/sports/menu.es?mid=a70202000000",
+      "address": "서울 송파구 올림픽로 424 · 올림픽공원 안",
+      "method": "방문 대기 신청",
+      "registrationUrl": "https://www.ksponco.or.kr/sports/menu.es?mid=a70201000000",
+      "programs": [
+        {
+          "name": "평일 개인 강습",
+          "target": "성인·청소년",
+          "schedule": "월·화·목 · 회당 20분",
+          "price": "실외 170,000원 · 실내 220,000원"
+        },
+        {
+          "name": "수요일 실내 강습",
+          "target": "성인·청소년",
+          "schedule": "수요일 · 회당 30분",
+          "price": "개인 130,000원 · 복수 100,000원"
+        },
+        {
+          "name": "주말 실내 강습",
+          "target": "성인·청소년",
+          "schedule": "토·일 · 월 7회 · 회당 30분",
+          "price": "개인 260,000원 · 복수 194,000원"
+        },
+        {
+          "name": "주말 실외 강습",
+          "target": "성인·청소년",
+          "schedule": "토·일 · 월 7회 · 회당 30분",
+          "price": "개인 200,000원 · 복수 152,000원"
+        }
+      ]
+    },
+    {
+      "id": "soccer",
+      "name": "올팍축구장",
+      "sport": "축구",
+      "emoji": "⚽",
+      "source": "soccer-fees",
+      "url": "https://www.ksponco.or.kr/sports/menu.es?mid=a80202000000",
+      "address": "서울 송파구 올림픽로 424 · 벨로드롬",
+      "method": "센터 강좌 확인",
+      "registrationUrl": "https://www.ksponco.or.kr/sports/menu.es?mid=a80201000000",
+      "programs": [
+        {
+          "name": "주 1일 취미반",
+          "target": "5세~고등학생",
+          "schedule": "평일 또는 토요일",
+          "price": "평일 60,000원 · 토요일 70,000원"
+        },
+        {
+          "name": "엘리트반",
+          "target": "미취학·초등생 이상",
+          "schedule": "주 1~3일 · 상담 후 시간·요일 결정",
+          "price": "100,000~300,000원"
+        },
+        {
+          "name": "초등마스터즈반",
+          "target": "초등학생",
+          "schedule": "평일 · 회당 80분",
+          "price": "100,000원"
+        },
+        {
+          "name": "성인반",
+          "target": "성인 남성·여성",
+          "schedule": "남성: 월·금 19:00~20:30, 화·목 20:30~22:00 / 여성: 월·수 20:30~22:00",
+          "price": "60,000원"
+        }
+      ]
+    }
+  ],
+  "closures": [
+    {
+      "center": "swimming",
+      "month": "2026-12",
+      "source": "swim-dec",
+      "dates": [
+        "2026-12-13"
+      ],
+      "label": "12월 13일 정기 휴관"
+    },
+    {
+      "center": "swimming",
+      "month": "2026-12",
+      "source": "swim-dec",
+      "dates": [
+        "2026-12-25"
+      ],
+      "label": "12월 25일 강습 없음",
+      "lessonsOnly": true
+    },
+    {
+      "center": "olympic",
+      "month": "2026-12",
+      "source": "olympic-regular-closure",
+      "dates": [
+        "2026-12-13"
+      ],
+      "label": "12월 13일 정기 휴관 (매월 둘째 일요일)"
+    },
+    {
+      "center": "ilsan",
+      "month": "2026-12",
+      "source": "ilsan-regular-closure",
+      "dates": [
+        "2026-12-13"
+      ],
+      "label": "12월 13일 정기 휴관 (매월 둘째 일요일)"
+    },
+    {
+      "center": "bundang",
+      "month": "2026-12",
+      "source": "bundang-regular-closure",
+      "dates": [
+        "2026-12-13"
+      ],
+      "label": "12월 13일 정기 휴관 (매월 둘째 일요일)"
+    }
+  ]
+}

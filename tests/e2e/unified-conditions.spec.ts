@@ -1,0 +1,51 @@
+import {test,expect,type Page} from '@playwright/test';
+import {emptyWorkspace} from '../../src/workspace';
+import {appliedFilters,pickTogetherTarget,pickTogetherSportGroup} from './condition-helpers';
+const expand=async(page:Page)=>{const toggle=page.locator('[data-optional-toggle]');if(await toggle.getAttribute('aria-expanded')==='false')await toggle.click();};
+const people=async(page:Page)=>{await expand(page);await page.locator('[data-optional-condition="people"]').click();};
+test.beforeEach(async({page})=>{await page.emulateMedia({reducedMotion:'reduce'});page.on('pageerror',e=>{throw e;});});
+test('both modes keep optional conditions inside questions and preserve saved choices',async({page})=>{
+ const w=emptyWorkspace();w.filters.mode='family';w.soloPlanIds=['keep-solo'];w.familyPlanIds=['keep-a','keep-b'];
+ await page.addInitScript(w=>{if(!localStorage.getItem('gappun-workspace-v1'))localStorage.setItem('gappun-workspace-v1',JSON.stringify({version:1,...w}));localStorage.setItem('first-exercise-plans',localStorage.getItem('first-exercise-plans')||'[]');},w);await page.goto('/');
+ const q=page.locator('#questions'),sheet=page.getByRole('dialog');await expect(page.locator('#filter-bar')).toHaveCount(0);await expect(page.getByRole('button',{name:'추가 조건',exact:true})).toHaveCount(0);
+ await expect(q.getByRole('heading')).toHaveText('어디에서 운동하고 싶으세요?');await q.locator('[data-region-choice="songpa"]').click();await q.getByRole('button',{name:'올림픽수영장',exact:true}).click();await q.getByRole('button',{name:'다음 질문',exact:true}).click();
+ for(const p of ['a','b']){
+  await pickTogetherTarget(page,p as 'a'|'b',p==='a'?'adult':'child');
+  await page.locator(`[data-person-all-sports="${p}"]`).click();await sheet.getByRole('textbox',{name:'종목 목록 검색'}).fill(p==='a'?'수영':'요가');await sheet.getByRole('button',{name:p==='a'?'수영':'요가',exact:true}).click();await sheet.getByRole('button',{name:'조건 적용',exact:true}).click();
+  await page.locator(`[data-person-level="${p}"]`).click();await sheet.getByRole('button',{name:'선택 안 함',exact:true}).click();await sheet.getByRole('button',{name:'조건 적용',exact:true}).click();
+ }
+ await expand(page);await expect(q.locator('[data-optional-condition]')).toHaveCount(4);expect(await q.locator('[data-optional-condition]').evaluateAll(es=>es.map(e=>e.getAttribute('data-optional-condition')))).toEqual(['schedule','budget','people','family']);
+ await page.locator('[data-optional-condition="schedule"]').click();await sheet.getByRole('button',{name:'토요일',exact:true}).click();await sheet.getByRole('button',{name:'일요일',exact:true}).click();await sheet.getByLabel('시작 가능 시간').fill('09:00');await sheet.getByLabel('마쳐야 할 시간').fill('08:00');await expect(sheet.getByText('마치는 시간을 시작 시간보다 늦게 골라주세요',{exact:true})).toBeVisible();await sheet.getByLabel('마쳐야 할 시간').fill('18:00');await sheet.getByRole('button',{name:'조건 적용',exact:true}).click();
+ await page.locator('[data-optional-condition="budget"]').click();await sheet.getByRole('button',{name:'150,000원 이하',exact:true}).first().click();await sheet.getByText('각자 예산도 정하기',{exact:true}).click();await sheet.getByRole('heading',{name:'성인 월 예산',exact:true}).locator('..').getByRole('button',{name:'70,000원 이하',exact:true}).click();await sheet.getByRole('button',{name:'조건 적용',exact:true}).click();
+ await page.locator('[data-optional-condition="family"]').click();await sheet.getByRole('button',{name:'15분까지',exact:true}).click();await sheet.getByRole('button',{name:'조건 적용',exact:true}).click();
+ await people(page);await expect(sheet.getByRole('heading',{name:'성별·출생연도',exact:true})).toBeVisible();await expect(sheet.getByLabel('시작 가능 시간')).toHaveCount(0);
+ await sheet.getByLabel('성인 출생연도',{exact:true}).fill('1988');await sheet.getByRole('button',{name:'어린이',exact:true}).click();await sheet.getByLabel('어린이 출생연도',{exact:true}).fill('2016');await sheet.getByRole('button',{name:'조건 적용',exact:true}).click();
+ const f=await appliedFilters(page);expect(f.a).toMatchObject({sport:'수영',group:'adult',birthYear:1988,budget:70000,after:540,days:[0,1,2,3,4]});expect(f.b).toMatchObject({sport:'요가',group:'child',birthYear:2016,after:540});expect(f.totalBudget).toBe(150000);expect(f.maxWait).toBe(15);
+ await page.reload();await expect(q.getByRole('heading')).toHaveText(['함께 할 운동을 골라주세요','첫 번째 사람','두 번째 사람']);await expect(q.locator('[data-optional-toggle]')).toHaveAttribute('aria-expanded','false');await expect(q.locator('[data-optional-summary]')).toContainText('09:00–18:00');
+ expect(await page.evaluate(()=>{const w=JSON.parse(localStorage.getItem('gappun-workspace-v1')!);return [w.soloPlanIds,w.familyPlanIds,localStorage.getItem('first-exercise-plans')];})).toEqual([['keep-solo'],['keep-a','keep-b'],'[]']);
+ await people(page);await sheet.getByRole('button',{name:'이 조건 지우기',exact:true}).click();await sheet.getByRole('button',{name:'조건 적용',exact:true}).click();expect(await appliedFilters(page)).toMatchObject({center:f.center,totalBudget:150000,maxWait:15,a:{sport:'수영',group:'adult',birthYear:null,budget:70000},b:{sport:'요가',group:'child',birthYear:null}});
+ await page.getByRole('button',{name:'혼자 운동',exact:true}).click();await people(page);await expect(sheet.getByLabel('나 출생연도')).toBeVisible();await expect(sheet.locator('select')).toHaveCount(1);
+});
+test('selected tags and optional summaries stay synchronized; drafts cancel and focus returns',async({page})=>{
+ await page.goto('/');await page.getByRole('button',{name:'다음 질문',exact:true}).click();const q=page.locator('#questions');await q.getByRole('textbox',{name:'전체 종목 검색'}).fill('수영');await q.locator('[data-question-choice="수영"]').click();const question=await q.locator('h2').textContent();
+ const sheet=page.getByRole('dialog');await page.locator('[data-condition="a"]').getByRole('button',{name:/조건 수정$/}).click();await sheet.getByRole('button',{name:'수강 대상',exact:true}).click();await sheet.getByRole('button',{name:'성인',exact:true}).click();await sheet.getByRole('button',{name:'조건 적용',exact:true}).click();await expect(q.locator('h2')).toHaveText(question!);await expect(page.locator('[data-condition="a"]')).toContainText('성인 · 수영');
+ await people(page);await sheet.getByLabel('나 출생연도').fill('1990');await page.keyboard.press('Escape');expect((await appliedFilters(page)).a.birthYear).toBeNull();await expect(page.locator('[data-optional-condition="people"]')).toBeFocused();
+ await page.locator('[data-optional-condition="budget"]').click();await sheet.getByRole('button',{name:'50,000원 이하',exact:true}).click();await sheet.getByRole('button',{name:'조건 적용',exact:true}).click();await page.locator('[data-optional-toggle]').click();await expect(page.locator('[data-optional-summary]')).toHaveText('50,000원 이하');await expect(page.locator('[data-condition="abudget"]')).toContainText('50,000원 이하');
+ await page.locator('[data-condition="abudget"]').getByRole('button',{name:/조건 해제$/}).click();await expect(page.locator('[data-optional-summary]')).toHaveCount(0);await expect(page.locator('[data-optional-toggle]')).toBeFocused();
+ await page.locator('[data-condition="a"]').getByRole('button',{name:/조건 수정$/}).click();await sheet.getByRole('textbox',{name:'종목 목록 검색'}).fill('요가');await sheet.getByRole('button',{name:'요가',exact:true}).click();await page.keyboard.press('Escape');expect((await appliedFilters(page)).a.sport).toBe('수영');
+ await page.locator('[data-condition="a"]').getByRole('button',{name:/조건 해제$/}).click();await expect(page.locator('[data-condition="a"]')).toHaveCount(0);await expect(q.locator('h2')).toHaveText(question!);await expect(page.locator('[data-optional-toggle]')).toBeFocused();
+});
+test('optional controls expand in place, fit narrow screens and stay keyboard accessible',async({page})=>{
+ await page.goto('/');await page.locator('[data-region-choice="songpa"]').click();
+ const toggle=page.locator('[data-optional-toggle]');await expect(toggle).toHaveAttribute('aria-expanded','false');await expect(page.locator('[data-optional-condition="budget"]')).not.toBeVisible();await toggle.focus();await page.keyboard.press('Enter');await expect(toggle).toHaveAttribute('aria-expanded','true');await page.keyboard.press('Tab');await expect(page.locator('[data-optional-condition="schedule"]')).toBeFocused();
+ for(const width of [320,390]){await page.setViewportSize({width,height:844});expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);await page.screenshot({path:`reports/screenshots/optional-region-${width}.png`});}
+ await people(page);await page.getByLabel('나 출생연도').fill('1990');await page.setViewportSize({width:390,height:360});await expect(page.getByRole('dialog').getByRole('button',{name:'조건 적용',exact:true})).toBeInViewport();await page.screenshot({path:'reports/screenshots/simple-extras-short.png'});await page.keyboard.press('Escape');
+ await page.setViewportSize({width:390,height:844});await page.getByRole('button',{name:'테니스·축구도 찾아보세요',exact:true}).click();
+ for(const link of await page.getByRole('dialog').getByRole('link').all())expect(await link.evaluate(el=>getComputedStyle(el).textDecorationLine)).not.toContain('underline');
+ for(const button of await page.getByRole('dialog').getByRole('button').all())expect(await button.evaluate(el=>getComputedStyle(el).textDecorationLine)).not.toContain('underline');
+});
+test('legacy optional question cursor preserves filters and skips removed wizard steps',async({page})=>{
+ const w=emptyWorkspace();w.answered=['region','a.sport','a.group','a.level'];w.question='budget';w.filters.a.budget=50000;w.filters.a.days=[0,2,4];w.soloPlanIds=['keep'];
+ await page.addInitScript(w=>{if(!localStorage.getItem('gappun-workspace-v1'))localStorage.setItem('gappun-workspace-v1',JSON.stringify({version:1,...w}));},w);await page.goto('/');await expect(page.locator('#questions h2')).toHaveText('이 운동을 배워본 적 있나요?');await expect(page.locator('[data-optional-summary]')).toContainText('50,000원 이하');await expect(page.locator('[data-optional-summary]')).toContainText('월·수·금');
+ await page.getByRole('button',{name:'처음으로',exact:true}).click();await expect(page.locator('#questions h2')).toHaveText('어디에서 운동하고 싶으세요?');expect(await appliedFilters(page)).toMatchObject({a:{budget:50000,days:[0,2,4]}});
+});

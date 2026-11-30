@@ -1,0 +1,39 @@
+{
+  "name": "first-exercise-guide",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "build": "tsc --noEmit && vite build",
+    "start": "node scripts/python.mjs scripts/serve.py",
+    "test": "vitest run",
+    "test:legacy": "node --test tests/*.test.mjs",
+    "test:data": "node scripts/python.mjs -m unittest discover -s tests -p 'test_data.py' -v",
+    "test:e2e": "playwright test",
+    "refresh": "node scripts/python.mjs scripts/refresh_data.py --force",
+    "typecheck": "tsc --noEmit",
+    "preview": "npm run build && npm start"
+  },
+  "dependencies": {
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "zustand": "5.1.0",
+    "@tanstack/react-query": "5.108.4",
+    "radix-ui": "1.8.1",
+    "lucide-react": "1.81.0"
+  },
+  "devDependencies": {
+    "typescript": "7.0.2",
+    "vite": "8.4.0",
+    "@vitejs/plugin-react": "6.3.0",
+    "vitest": "5.1.2",
+    "@playwright/test": "1.65.1",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "@types/node": "26.6.11",
+    "node": "26.13.1"
+  },
+  "engines": {
+    "node": "^26.13.1"
+  }
+}
