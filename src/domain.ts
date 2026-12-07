@@ -78,7 +78,7 @@ export function browsableCourses(data:Catalog,now=Date.now()){
 }
 export function catalogCheckedDate(data:Catalog){
  const at=Math.min(...data.liveSources.map(s=>Date.parse(s.observedAt)));
- return Number.isFinite(at)?new Intl.DateTimeFormat('ko-KR',{timeZone:'Asia/Seoul',year:'numeric',month:'long',day:'numeric'}).format(at):'이전';
+ return Number.isFinite(at)?new Date(at+9*3600000).toISOString().slice(0,10).replaceAll('-','.'):'이전';
 }
 export function validate(f:Filters){
  for(const p of f.mode==='family'?[f.a,f.b]:[f.a]){
