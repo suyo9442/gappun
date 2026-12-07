@@ -233,3 +233,5 @@
 .answers,.sheetHeading h2{overscroll-behavior-y:contain}
 .modalViewport>.infoModal,.modalViewport>.savedSheet{animation:modal-reveal .2s cubic-bezier(.22,1,.36,1)}
 @keyframes modal-reveal{from{opacity:.5;scale:.98}to{opacity:1;scale:1}}
+
+.catalogNotice{margin:8px 24px 16px;padding:12px 14px;border-radius:12px;background:#fff8eb;line-height:1.65;}

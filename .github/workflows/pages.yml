@@ -95,8 +95,38 @@ jobs:
           done
           echo "::error::업로드한 배포 파일을 확인하지 못했습니다. 직전 사이트를 유지합니다"
           exit 1
+      # Use the exact uploaded artifact ID: the artifact service's name lookup can return
+      # an empty list even when the REST API already confirms the upload exists.
       - id: deployment
-        uses: actions/deploy-pages@v5.0.1
+        uses: actions/github-script@v8
+        env:
+          PAGES_ARTIFACT_ID: ${{ steps.upload.outputs.artifact_id }}
+        with:
+          script: |
+            const {owner, repo} = context.repo;
+            const artifactId = Number(process.env.PAGES_ARTIFACT_ID);
+            if (!Number.isSafeInteger(artifactId) || artifactId <= 0) throw new Error('Missing Pages artifact ID');
+            const artifact = await github.rest.actions.getArtifact({owner, repo, artifact_id: artifactId});
+            if (artifact.data.expired || artifact.data.name !== 'github-pages' || artifact.data.workflow_run?.id !== context.runId) {
+              throw new Error('Pages artifact does not belong to this run');
+            }
+            const oidcToken = await core.getIDToken();
+            const deployment = await github.request('POST /repos/{owner}/{repo}/pages/deployments', {
+              owner, repo, artifact_id: artifactId, pages_build_version: context.sha, oidc_token: oidcToken
+            });
+            core.setOutput('page_url', deployment.data.page_url);
+            for (let attempt = 0; attempt < 120; attempt++) {
+              const result = await github.request('GET /repos/{owner}/{repo}/pages/deployments/{deployment_id}', {
+                owner, repo, deployment_id: deployment.data.id
+              });
+              const status = result.data.status;
+              if (status === 'succeed') { core.info('Pages deployment complete'); return; }
+              if (!['deployment_in_progress','queued','pending'].includes(status)) {
+                throw new Error('Pages deployment failed: ' + status);
+              }
+              await new Promise(resolve => setTimeout(resolve, 5000));
+            }
+            throw new Error('Pages deployment timed out');
 
       - name: 정기 실행 유지(60일 동안 저장소 활동이 없으면 정기 실행이 멈추는 규칙 대응)
         if: github.event_name == 'schedule'

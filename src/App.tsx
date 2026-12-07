@@ -94,7 +94,7 @@ export default function App(){
   <main id="content">
    {workspaceStorageError&&<p className={s.persistenceWarning} role="alert">선택 내용을 보관하지 못했어요. 새로고침하면 사라질 수 있어요.</p>}
    {!data&&<div className={s.empty}>{query.isPending?<><RefreshCw size={30} aria-hidden/><h2>강좌를 확인하고 있어요</h2></>:<><h2>강좌를 불러오지 못했어요</h2><p>연결을 확인한 뒤 다시 시도해 주세요.</p><button className={s.primary} onClick={()=>query.refetch()}>다시 불러오기</button></>}</div>}
-   {usingSaved&&data&&<p role="status" className={s.caution} data-catalog-fallback>{catalogCheckedDate(data)} 확인한 강좌예요. 신청 전 최신 일정은 공식 사이트에서 확인해 주세요. <button onClick={()=>query.refetch()}>다시 확인</button></p>}
+   {usingSaved&&data&&<p role="status" className={`${s.caution} ${s.catalogNotice}`} data-catalog-fallback>{catalogCheckedDate(data)} 확인한 강좌예요. 신청 전 최신 일정은 공식 사이트에서 확인해 주세요. <button onClick={()=>query.refetch()}>다시 확인</button></p>}
    {data&&route.page==='explore' &&<section aria-label={PAGE_LABELS.explore} id="explore-page">
     <div className={s.hero}><p className={s.eyebrow}>{month?`${month} 수강 목록`:'강좌 둘러보기'}</p><h1><><strong>{courses.length.toLocaleString()}개</strong> 강좌를 볼 수 있어요</></h1></div>
     <div className={s.modeSwitch} aria-label="검색 방식">{(['solo','family'] as const).map(mode=><button key={mode} aria-pressed={filters.mode===mode} onClick={()=>setMode(mode)}>{mode==='solo'?'혼자 운동':'함께 운동'}</button>)}</div>
