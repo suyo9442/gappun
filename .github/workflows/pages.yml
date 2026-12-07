@@ -121,7 +121,7 @@ jobs:
               });
               const status = result.data.status;
               if (status === 'succeed') { core.info('Pages deployment complete'); return; }
-              if (!['deployment_in_progress','queued','pending'].includes(status)) {
+              if (['deployment_failed','deployment_content_failed','deployment_cancelled','deployment_lost'].includes(status)) {
                 throw new Error('Pages deployment failed: ' + status);
               }
               await new Promise(resolve => setTimeout(resolve, 5000));
