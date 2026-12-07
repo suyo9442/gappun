@@ -227,6 +227,8 @@ def parse_listing(body, slug, url):
     options = tree.xpath('//select[@id="itemCode"]/option[@value!=""]')
     categories = [o.get('value') for o in options]
     if not categories or len(categories) != len(set(categories)) or any(not re.fullmatch(r'\d+', c) for c in categories):
+        if '확인가능합니다' in tree.text_content() and '매달' in tree.text_content():
+            raise RefreshError('Official monthly listing is outside its public viewing period; retained last verified catalog')
         raise RefreshError('Missing or invalid category selector')
     labels = tree.xpath('//label[normalize-space(.)="수강월"]/following-sibling::span[1]')
     text = labels[0].text_content() if len(labels) == 1 else ''
@@ -416,6 +418,7 @@ def run_refresh(root=ROOT, force=False):
                 atomic_json(folder / 'previous-catalog.json', previous)
             # This is the only public commit point. Everything above may fail safely.
             atomic_json(root / 'dist/data.json', catalog)
+            atomic_json(root / 'data/catalog-fallback.json', catalog)
             state = {'status': 'ok', 'lastSuccessAt': started.isoformat(), 'completedAt': now().isoformat(),
                      'snapshotId': snapshot_id, 'requests': fetcher.requests, 'coverage': catalog['coverage'], 'failures': 0}
             atomic_json(state_path, state)

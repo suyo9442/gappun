@@ -67,6 +67,19 @@ export function freshCourses(data:Catalog,now=Date.now()){
  const kst=new Date(now+9*3600000),month=kst.getUTCFullYear()*12+kst.getUTCMonth();
  return data.courses.filter(c=>{const [y,m]=c.month.split('-').map(Number),i=y*12+m-1;return i>=month&&i<=month+1&&!c.name.includes('폐강');});
 }
+// Browsing may use a dated snapshot. Do not change freshCourses: it retains its strict freshness contract.
+export function browsableCourses(data:Catalog,now=Date.now()){
+ const available=data.courses.filter(c=>!c.name.includes('폐강'));
+ const kst=new Date(now+9*3600000),month=kst.getUTCFullYear()*12+kst.getUTCMonth();
+ const current=available.filter(c=>{const [y,m]=c.month.split('-').map(Number),i=y*12+m-1;return i>=month&&i<=month+1;});
+ if(current.length)return current;
+ const lastMonth=available.map(c=>c.month).sort().at(-1);
+ return available.filter(c=>c.month===lastMonth);
+}
+export function catalogCheckedDate(data:Catalog){
+ const at=Math.min(...data.liveSources.map(s=>Date.parse(s.observedAt)));
+ return Number.isFinite(at)?new Intl.DateTimeFormat('ko-KR',{timeZone:'Asia/Seoul',year:'numeric',month:'long',day:'numeric'}).format(at):'이전';
+}
 export function validate(f:Filters){
  for(const p of f.mode==='family'?[f.a,f.b]:[f.a]){
   if(!p.days.length)return '다닐 수 있는 요일을 하나 이상 골라주세요';

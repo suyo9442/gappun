@@ -11,4 +11,4 @@ age = datetime.now(timezone.utc) - datetime.fromisoformat(data['publishedAt'])
 hours = age.total_seconds() / 3600
 print(f"강좌 {len(data['courses'])}건, 게시 후 {hours:.1f}시간")
 if hours >= 26:
-    print('::warning::게시된 강좌 자료가 26시간을 넘었습니다. 화면은 이 자료를 추천에 쓰지 않습니다')
+    print('::warning::게시된 강좌 자료가 26시간을 넘었습니다. 화면은 확인 날짜를 표시하고 저장된 강좌 목록을 제공합니다')
